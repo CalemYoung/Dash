@@ -6,6 +6,13 @@ All notable changes to Dash are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Instant aliases are no longer blocked by a later word in another
+  command's name: with "code" finds Visual Studio Code on, `co` can still
+  open its command instantly. To keep reaching a command by a later word,
+  give it that word as an alias.
+
 ## [2.11.0] - 2026-11-27
 
 ### Added

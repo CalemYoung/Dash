@@ -2,9 +2,11 @@
 typed, with no Enter.
 
 That is only safe when the letters can't be the start of anything else, so
-an instant alias is held to one rule: no other command's name or alias (or,
-with word-start matching on, a later word of its name) may start with it.
-Typing it then can only ever mean that command. The rule is checked when a
+an instant alias is held to one rule: no other command's name or alias may
+start with it. Typing it then can only ever mean that command. A later word
+of another command's name ("code" in Visual Studio Code) does not count: that
+command can still be typed by its name, and anyone who wants "code" to reach
+it should give it that alias. The rule is checked when a
 command is saved and again whenever commands load, so adding a command later
 can never quietly change what an instant alias does.
 """
@@ -13,15 +15,13 @@ from dataclasses import dataclass
 from typing import Callable, Iterable
 
 from .browsers import is_search_link
-from .command_trie import word_start_offsets
 
 # Why an instant alias was refused:
 #   "search"   its command searches a site when a space follows the alias
 #   "prefix"   another command's name or alias starts with it
-#   "word"     a later word of another command's name starts with it
 #   "shadowed" a shorter instant alias is the start of it, so it is never reached
 #   "missing"  it is not one of the command's aliases
-CONFLICT_KINDS = ("search", "prefix", "word", "shadowed", "missing")
+CONFLICT_KINDS = ("search", "prefix", "shadowed", "missing")
 
 
 @dataclass(frozen=True)
@@ -44,10 +44,6 @@ class InstantConflict:
             return f"'{alias}' can't open instantly: it is not an alias of {owner}."
         if self.kind == "shadowed":
             return f"'{alias}' can't open instantly: typing '{keyword}' already opens {other}."
-        if self.kind == "word":
-            if blamed_keyword:
-                return f"A word in '{keyword}' starts with '{alias}', which opens {owner} instantly. Rename it, or turn off instant for '{alias}'."
-            return f"'{alias}' can't open instantly: a word in '{keyword}' starts with it."
         if blamed_keyword:
             return f"'{keyword}' starts with '{alias}', which opens {owner} instantly. Choose another, or turn off instant for '{alias}'."
         return f"'{alias}' can't open instantly: '{keyword}' ({other}) starts with it too."
@@ -60,7 +56,6 @@ def instant_aliases_of(command: dict) -> list[str]:
 def check_instant_aliases(
     commands: Iterable[dict],
     normalize: Callable[[str], str],
-    match_word_starts: bool = False,
 ) -> tuple[dict[str, str], list[InstantConflict]]:
     """``(accepted, refused)`` for the instant aliases of `commands`.
 
@@ -70,15 +65,12 @@ def check_instant_aliases(
     """
     commands = list(commands)
     keywords: list[tuple[str, str]] = []  # (normalized keyword, owner)
-    words: list[tuple[str, str, str]] = []  # (normalized later-word tail, name, owner)
     for command in commands:
         name = str(command.get("name", "")).strip()
         for keyword in (name, *(command.get("aliases") or [])):
             text = str(keyword).strip()
             if text:
                 keywords.append((normalize(text), name))
-        if match_word_starts:
-            words.extend((normalize(name[offset:]), name, name) for offset in word_start_offsets(name))
 
     original_text = {}
     for command in commands:
@@ -108,11 +100,6 @@ def check_instant_aliases(
                 for shorter, shorter_owner in accepted.items():
                     if shorter != alias and alias.startswith(shorter):
                         conflict = InstantConflict(alias_text, owner, "shadowed", shorter, shorter_owner)
-                        break
-            if conflict is None:
-                for tail, name, word_owner in words:
-                    if word_owner != owner and tail.startswith(alias):
-                        conflict = InstantConflict(alias_text, owner, "word", name, word_owner)
                         break
             if conflict is None:
                 accepted.setdefault(alias, owner)

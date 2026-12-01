@@ -48,8 +48,8 @@ def lower(text: str) -> str:
 
 
 class CheckInstantAliasesTests(unittest.TestCase):
-    def check(self, commands, match_word_starts=False):
-        return check_instant_aliases(commands, lower, match_word_starts)
+    def check(self, commands):
+        return check_instant_aliases(commands, lower)
 
     def test_an_alias_nothing_else_starts_with_is_accepted(self):
         accepted, refused = self.check(
@@ -85,15 +85,15 @@ class CheckInstantAliasesTests(unittest.TestCase):
         _, refused = self.check([{"name": "GitHub", "aliases": [], "instant_aliases": ["gh"]}])
         self.assertEqual(refused[0].kind, "missing")
 
-    def test_later_words_count_when_word_starts_match(self):
-        commands = [
-            {"name": "Code", "aliases": ["co"], "instant_aliases": ["co"]},
-            {"name": "Visual Studio Codex", "aliases": []},
-        ]
-        self.assertEqual(self.check(commands)[0], {"co": "Code"})
-        accepted, refused = self.check(commands, match_word_starts=True)
-        self.assertEqual(accepted, {})
-        self.assertEqual(refused[0].kind, "word")
+    def test_later_words_of_other_names_do_not_refuse_it(self):
+        accepted, refused = self.check(
+            [
+                {"name": "Code", "aliases": ["co"], "instant_aliases": ["co"]},
+                {"name": "Visual Studio Codex", "aliases": []},
+            ]
+        )
+        self.assertEqual(accepted, {"co": "Code"})
+        self.assertEqual(refused, [])
 
 
 class CommandManagerInstantTests(unittest.TestCase):

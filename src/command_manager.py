@@ -1099,7 +1099,6 @@ class CommandManager:
         self.instant_index, refused = check_instant_aliases(
             ({**command, "instant_aliases": list(command.get("aliases") or [])} for command in commands.values()),
             self.lookup_trie.normalize,
-            bool(getattr(self.settings.search, "match_word_starts", False)),
         )
         for conflict in refused:
             if conflict.keyword_owner:
