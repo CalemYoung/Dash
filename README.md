@@ -47,7 +47,9 @@ contains the commands you set.
   folders and sites on your PC, ready to add as a command.
 - Works entirely from the keyboard, Settings included.
 
-https://github.com/user-attachments/assets/d27b3217-9784-44ea-a4b7-ebd92b572e9b
+<p align="center">
+   <img src="assets/dash-demo.gif" alt="Dash demo: recommended commands from this PC, typing github or the alias gh, a Google search with g weather, the built-in calculator, adding the alias music to Spotify, adding the Pictures folder from this PC with down arrow and Enter, and giving it a pink photo icon" width="100%">
+</p>
 
 ## Keys
 
