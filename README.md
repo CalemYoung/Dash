@@ -49,11 +49,11 @@ contains the commands you set.
    <img src="assets/dash-demo.gif" alt="Dash demo: recommended commands from this PC, typing github or the alias gh, a Google search with g weather, the built-in calculator, adding the alias music to Spotify, adding the Pictures folder from this PC with down arrow and Enter, and giving it a pink photo icon" width="100%">
 </p>
 
-## Keys
+## Keys (reconfigurable)
 
 | Key | Does |
 | --- | --- |
-| `Alt+Space` | Open Dash |
+| `Alt+Space` | Open Dash|
 | `Enter` | Open the selected command |
 | `Tab` | Complete the selected name or alias |
 | `Ctrl+Enter` | Edit the selected command |
@@ -64,16 +64,6 @@ contains the commands you set.
 
 The keyboard icon in the launcher's corner lists the rest. The hotkey and
 shortcuts can be changed in Settings.
-
-## Getting started
-
-The first time you open Dash, choose "Find recommended commands". It offers
-your installed programs, Windows tools and Settings pages, Quick Access
-folders, browser bookmarks and popular websites. Pick what you want; nothing
-is added until you do. Press `Ctrl+Enter` on any result to edit it.
-
-Settings and commands live in `%APPDATA%\Dash`, so updates keep them. Dash
-checks GitHub for updates when it starts and asks before installing anything.
 
 ## Privacy
 
