@@ -47,17 +47,7 @@ contains the commands you set.
   folders and sites on your PC, ready to add as a command.
 - Works entirely from the keyboard, Settings included.
 
-<p align="left">
-   <img src="assets/launcher-search.gif" alt="Typing into Dash: s completes to Spotify, the alias gh finds GitHub, and 12*8 shows 96" width="600">
-</p>
-
-<p align="left">
-   <img src="assets/site-search.gif" alt="Typing g finds Google; a space and weather turns it into a search of Google for weather" width="600">
-</p>
-
-<p align="left">
-   <img src="assets/command-add.gif" alt="Typing note matches no command; down arrow offers Notepad from this PC, Enter opens it in the editor, and once saved, note finds Notepad" width="600">
-</p>
+https://github.com/user-attachments/assets/d27b3217-9784-44ea-a4b7-ebd92b572e9b
 
 ## Keys
 
