@@ -15,45 +15,48 @@
 ---
 
 Press `Alt+Space`, type a few letters, and Dash opens the app, file, folder or
-website you gave those letters to. Nothing is indexed, so results are instant
-and never shuffle around.
+website you gave those letters to. Nothing runs in the background indexing
+your PC, so results are instant and never shuffle around.
+
+https://github.com/user-attachments/assets/17c9ef4c-eda9-4b62-bb09-c0b7ee1fba03
 
 ```powershell
 winget install -e dash
 ```
 
 Or download the installer from [Releases](https://github.com/CalemYoung/Dash/releases).
+Requires Windows 10 or 11.
 
 ## Why another launcher?
 
 Dash came out of using launchers that index everything on the machine. They
-lagged while typing, and being non-deterministic can mean searching for the
-correct result in a list. With Dash you only get what you expect.
+lagged while typing, and the same search could rank results differently from
+one day to the next, so you still had to scan a list for the right one. Dash
+only knows what you've told it about, so the same letters always give the same
+result.
 
 If you want a launcher that searches all your files, there are good options
-(Flow Launcher, Everything, PowerToys). Dash is for a simple launcher that only
-contains the commands you set.
+(Flow Launcher, Everything, PowerToys). Dash is for people who want a small set
+of commands that always behave the same way.
 
 ## What it does
 
-- Opens apps, files, folders, websites, Store apps and Windows Settings pages.
+- Opens apps, files, folders, websites, Microsoft Store apps and Windows
+  Settings pages.
 - Aliases: `gh` opens GitHub. If nothing else starts with those letters, the
   alias opens as soon as you type it, no Enter needed.
 - Site search: give a website `{query}` in its address and `g weather` searches it.
 - Quick sums: `12*8` or `200+15%`, Enter copies the answer.
 - Type something you haven't added and press `↓` to see matching apps,
-  folders and sites on your PC, ready to add as a command.
+  folders and sites on your PC, ready to add as a command. Dash only looks
+  when you ask it to.
 - Works entirely from the keyboard, Settings included.
-
-<p align="center">
-   <img src="assets/dash-demo.gif" alt="Dash demo: recommended commands from this PC, typing github or the alias gh, a Google search with g weather, the built-in calculator, adding the alias music to Spotify, adding the Pictures folder from this PC with down arrow and Enter, and giving it a pink photo icon" width="100%">
-</p>
 
 ## Default Keys
 
 | Key | Does |
 | --- | --- |
-| `Alt+Space` | Open Dash|
+| `Alt+Space` | Open Dash |
 | `Enter` | Open the selected command |
 | `Tab` | Complete the selected name or alias |
 | `Ctrl+Enter` | Edit the selected command |
@@ -63,7 +66,13 @@ contains the commands you set.
 | `Esc` | Close |
 
 The keyboard icon in the launcher's corner lists the rest. The hotkey and
-shortcuts can be changed in Settings.
+shortcuts can be changed in Settings, which helps if another app already uses
+`Alt+Space`.
+
+## Your commands
+
+Your commands and settings are stored in `%APPDATA%\Dash\`, so updates keep
+them. Copy that folder to back them up or move them to another PC.
 
 ## Privacy
 
@@ -77,42 +86,9 @@ The log is at `%APPDATA%\Dash\logs\dash.log` ("Open Log Folder" in the tray
 menu). Attach it when you [report a bug](https://github.com/CalemYoung/Dash/issues/new/choose).
 Release notes are in [CHANGELOG.md](CHANGELOG.md).
 
-## Development
+## Contributing
 
-Needs Windows and Python 3.11+.
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-dev.txt
-python dash.py
-```
-
-Run the tests with `python -m pytest`. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-<details>
-<summary><strong>Building and releasing</strong></summary>
-
-<br>
-
-Build the installer locally (needs [Inno Setup 6](https://jrsoftware.org/isinfo.php)):
-
-```powershell
-.\.venv\Scripts\python.exe build\scripts\build_installer.py
-```
-
-It writes `dist/DashSetup-<version>.exe`, using the version in
-`build/installer/version.txt`.
-
-To release, set that version, commit, then push a matching tag. GitHub
-Actions builds the installer and attaches it to the release.
-
-```powershell
-git tag v2.11.0
-git push origin v2.11.0
-```
-
-</details>
+Setup, tests, building and releasing are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
