@@ -49,7 +49,7 @@ contains the commands you set.
    <img src="assets/dash-demo.gif" alt="Dash demo: recommended commands from this PC, typing github or the alias gh, a Google search with g weather, the built-in calculator, adding the alias music to Spotify, adding the Pictures folder from this PC with down arrow and Enter, and giving it a pink photo icon" width="100%">
 </p>
 
-## Keys (reconfigurable)
+## Default Keys
 
 | Key | Does |
 | --- | --- |
