@@ -7,7 +7,7 @@ launcher and the demos follow.
 
     .\\.venv\\Scripts\\python.exe build\\scripts\\record_demos.py
 
-Takes the scene names to record (search, site, group, editor) or none for
+Takes the scene names to record (search, site, add, group, editor) or none for
 all of them, and writes each one into assets/.
 """
 
@@ -45,6 +45,16 @@ type = "url"
 icon_glyph = "outline:BRAND_GITHUB"
 icon_color = "#f3f4f7"
 icon_background = "#2f3444"
+
+[[command]]
+name = "Google"
+aliases = ["g"]
+location = "https://www.google.com/search?q={query}"
+description = "Opens google.com"
+type = "url"
+icon_glyph = "outline:BRAND_GOOGLE"
+icon_color = "#4285f4"
+icon_background = "#232d40"
 
 [[command]]
 name = "Gmail"
@@ -341,14 +351,14 @@ def scene_site_search(app):
     search = window.search_input_widget
     recorder = Recorder(app, window)
 
-    recorder.type(search, "gh")
+    recorder.type(search, "g")
     recorder.hold(1200)
 
     # The space is what turns the command into a search of the site.
     recorder.type(search, " ", per_char=200)
     recorder.hold(1400)
 
-    recorder.type(search, "dash", per_char=160)
+    recorder.type(search, "weather", per_char=140)
     recorder.hold(2000)
 
     window.close()
@@ -403,9 +413,46 @@ def scene_editor(app):
     return recorder.frames
 
 
+def scene_add(app):
+    """A miss, ↓ to what this PC has that starts with it, Enter to the editor
+    filled in from it, saved, and the same letters now find the command."""
+    from PyQt6.QtCore import Qt
+
+    window = launcher(app)
+    # Stands in for the background scan, so the demo is the same on any PC
+    # and shows nothing of the one it was recorded on.
+    window.fallback_index.set_candidates(
+        [{"name": "Notepad", "location": r"C:\Windows\System32\notepad.exe", "type": "file", "description": ""}]
+    )
+    search = window.search_input_widget
+    recorder = Recorder(app, window)
+
+    recorder.frame(600)
+    recorder.type(search, "note", per_char=150)
+    recorder.hold(1500)
+
+    recorder.press(window, Qt.Key.Key_Down, hold=1700)
+
+    recorder.press(search, Qt.Key.Key_Return, hold=100)
+    recorder.pump(600)
+    recorder.frame(2200)
+
+    # The editor's save shortcut (Ctrl+Enter), fired directly: the recording
+    # window never has focus, so the key itself would not reach it.
+    window._editor_panel.save_shortcut.activated.emit()
+    recorder.pump(600)
+    search.setFocus()
+    recorder.retype(search, "note", per_char=150)
+    recorder.hold(2400)
+
+    window.close()
+    return recorder.frames
+
+
 SCENES = {
     "search": ("launcher-search.gif", scene_search),
     "site": ("site-search.gif", scene_site_search),
+    "add": ("command-add.gif", scene_add),
     "group": ("command-group.gif", scene_group),
     "editor": ("command-editor.gif", scene_editor),
 }

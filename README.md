@@ -39,7 +39,7 @@ contains the commands you set.
 - Opens apps, files, folders, websites, Store apps and Windows Settings pages.
 - Aliases: `gh` opens GitHub. If nothing else starts with those letters, the
   alias opens as soon as you type it, no Enter needed.
-- Site search: give a website `{query}` in its address and `gh dash` searches it.
+- Site search: give a website `{query}` in its address and `g weather` searches it.
 - Groups: one command that opens several, in order.
 - Quick sums: `12*8` or `200+15%`, Enter copies the answer.
 - If an app is already open, Dash switches to it instead of starting another.
@@ -52,7 +52,11 @@ contains the commands you set.
 </p>
 
 <p align="left">
-   <img src="assets/site-search.gif" alt="Typing gh finds GitHub; a space and dash turns it into a search of GitHub for dash" width="600">
+   <img src="assets/site-search.gif" alt="Typing g finds Google; a space and weather turns it into a search of Google for weather" width="600">
+</p>
+
+<p align="left">
+   <img src="assets/command-add.gif" alt="Typing note matches no command; down arrow offers Notepad from this PC, Enter opens it in the editor, and once saved, note finds Notepad" width="600">
 </p>
 
 ## Keys
