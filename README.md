@@ -40,9 +40,7 @@ contains the commands you set.
 - Aliases: `gh` opens GitHub. If nothing else starts with those letters, the
   alias opens as soon as you type it, no Enter needed.
 - Site search: give a website `{query}` in its address and `g weather` searches it.
-- Groups: one command that opens several, in order.
 - Quick sums: `12*8` or `200+15%`, Enter copies the answer.
-- If an app is already open, Dash switches to it instead of starting another.
 - Type something you haven't added and press `↓` to see matching apps,
   folders and sites on your PC, ready to add as a command.
 - Works entirely from the keyboard, Settings included.
