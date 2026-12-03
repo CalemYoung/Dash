@@ -18,7 +18,9 @@ Press `Alt+Space`, type a few letters, and Dash opens the app, file, folder or
 website you gave those letters to. Nothing runs in the background indexing
 your PC, so results are instant and never shuffle around.
 
-https://github.com/user-attachments/assets/17c9ef4c-eda9-4b62-bb09-c0b7ee1fba03
+<p align="center">
+   <img src="assets/dash-demo.gif" alt="Dash demo: recommended commands from this PC, typing github or the alias gh, a Google search with g weather, the built-in calculator, adding the alias music to Spotify, adding the Pictures folder from this PC with down arrow and Enter, and giving it a pink photo icon" width="100%">
+</p>
 
 ```powershell
 winget install -e dash
